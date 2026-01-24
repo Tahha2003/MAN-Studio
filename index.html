@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes" />
     <title>MAN Studio — Premium T‑Shirts</title>
     <meta
       name="description"
@@ -30,7 +30,8 @@
             </div>
           </div>
 
-          <nav>
+          <nav id="mainNav">
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">☰</button>
             <ul>
               <li><a href="#home">Home</a></li>
               <li><a href="#about">About</a></li>
@@ -163,6 +164,68 @@
             <div class="muted">Explore our curated collection</div>
           </div>
 
+          <!-- Filters -->
+          <div class="filters-container">
+            <div class="filters-row">
+              <!-- Gender Filter -->
+              <div class="filter-group">
+                <label>Gender</label>
+                <div class="filter-buttons" id="genderFilters">
+                  <button class="filter-btn active" data-gender="all">All</button>
+                  <button class="filter-btn" data-gender="male">Male</button>
+                  <button class="filter-btn" data-gender="female">Female</button>
+                  <button class="filter-btn" data-gender="children">Children</button>
+                </div>
+              </div>
+              
+              <!-- Category Filter -->
+              <div class="filter-group">
+                <label>Category</label>
+                <div class="filter-buttons" id="categoryFilters">
+                  <button class="filter-btn active" data-category="all">All</button>
+                  <button class="filter-btn" data-category="Hoodies">Hoodies</button>
+                  <button class="filter-btn" data-category="Shirts">Shirts</button>
+                  <button class="filter-btn" data-category="Pants">Pants</button>
+                  <button class="filter-btn" data-category="Jackets">Jackets</button>
+                  <button class="filter-btn" data-category="Tracksuit">Tracksuit</button>
+                </div>
+              </div>
+              
+              <!-- Subcategory Filter (dynamic based on category) -->
+              <div class="filter-group" id="subcategoryGroup" style="display: none;">
+                <label>Subcategory</label>
+                <div class="filter-buttons" id="subcategoryFilters">
+                  <!-- Populated dynamically -->
+                </div>
+              </div>
+              
+              <!-- Sort and Price -->
+              <div class="filter-group">
+                <label>Sort By</label>
+                <select id="sortFilter">
+                  <option value="default">Default</option>
+                  <option value="price-low">Price: Low to High</option>
+                  <option value="price-high">Price: High to Low</option>
+                  <option value="name">Name: A to Z</option>
+                </select>
+              </div>
+              
+              <div class="filter-group">
+                <label>Price Range</label>
+                <select id="priceFilter">
+                  <option value="all">All Prices</option>
+                  <option value="0-30">$0 - $30</option>
+                  <option value="30-50">$30 - $50</option>
+                  <option value="50-75">$50 - $75</option>
+                  <option value="75-100">$75 - $100</option>
+                  <option value="100-999">$100+</option>
+                </select>
+              </div>
+              
+              <button class="btn clear-filters" id="clearFilters">Clear All</button>
+            </div>
+          </div>
+
           <div class="grid products-grid" id="productsGrid">
             <!-- products populated via JS -->
           </div>
@@ -282,6 +345,20 @@
                     <input name="city" placeholder="City" required />
                     <input name="zip" placeholder="ZIP" required />
                   </div>
+                  <div class="payment-methods">
+                    <h4>Payment Method</h4>
+                    <div class="payment-buttons">
+                      <button type="button" class="payment-btn jazzcash" onclick="openPaymentMethod('jazzcash', event)">
+                        💳 JazzCash
+                      </button>
+                      <button type="button" class="payment-btn bank" onclick="openPaymentMethod('bank', event)">
+                        🏦 Bank Transfer
+                      </button>
+                      <button type="button" class="payment-btn other" onclick="openPaymentMethod('other', event)">
+                        💰 Other Payment
+                      </button>
+                    </div>
+                  </div>
                   <button class="btn" style="margin-top: 12px" type="submit">
                     Place order
                   </button>
@@ -358,6 +435,11 @@
         </footer>
       </main>
     </div>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollToTop" class="scroll-to-top" title="Scroll to top">
+      ↑
+    </button>
 
     <script src="script.js"></script>
   </body>
